@@ -1,0 +1,12 @@
+{
+  "registry_version": "1.0.0",
+  "games": [
+    {
+      "name": "Universal Mode",
+      "place_ids": [],
+      "game_ids": [],
+      "module": null,
+      "enabled": true
+    }
+  ]
+}
