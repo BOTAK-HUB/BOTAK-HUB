@@ -1,9 +1,17 @@
+
 {
   "registry_version": "1.0.0",
   "games": [
     {
       "name": "Universal Mode",
       "place_ids": [],
+      "game_ids": [],
+      "module": null,
+      "enabled": true
+    },
+    {
+      "name": "Evolve A Pet",
+      "place_ids": [87702110422798],
       "game_ids": [],
       "module": null,
       "enabled": true
