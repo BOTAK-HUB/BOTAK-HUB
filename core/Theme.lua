@@ -64,4 +64,36 @@ function Theme.IsValid(name)
     return Theme.Gradients[name] ~= nil
 end
 
+function Theme.IsValidMode(mode)
+    return mode == "Dark" or mode == "Light"
+end
+
+function Theme.GetGradient(name)
+    local colors = Theme.GetColors(name)
+
+    return ColorSequence.new({
+        ColorSequenceKeypoint.new(0, colors[1]),
+        ColorSequenceKeypoint.new(0.5, colors[2]),
+        ColorSequenceKeypoint.new(1, colors[3]),
+    })
+end
+
+function Theme.GetThemeName(mode, name)
+    mode = Theme.IsValidMode(mode) and mode or "Dark"
+    name = Theme.IsValid(name) and name or Theme.Default
+
+    return "BOTAK_" .. mode .. "_" .. name
+end
+
+function Theme.ApplyGradient(gradient, name)
+    if not gradient or not gradient:IsA("UIGradient") then
+        return false
+    end
+
+    gradient.Color = Theme.GetGradient(name)
+    gradient.Rotation = 25
+
+    return true
+end
+
 return Theme
