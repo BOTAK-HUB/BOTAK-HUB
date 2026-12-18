@@ -39,4 +39,30 @@ function Config.Validate(data)
     return result
 end
 
+function Config.IsValidTheme(value)
+    return value == "Dark" or value == "Light"
+end
+
+function Config.IsValidScale(value)
+    return type(value) == "number"
+        and value >= 0.5
+        and value <= 1.5
+end
+
+function Config.Encode(data)
+    return game:GetService("HttpService"):JSONEncode(data)
+end
+
+function Config.Decode(data)
+    local success, result = pcall(function()
+        return game:GetService("HttpService"):JSONDecode(data)
+    end)
+
+    if success and type(result) == "table" then
+        return Config.Validate(result)
+    end
+
+    return Config.GetDefaults()
+end
+
 return Config
