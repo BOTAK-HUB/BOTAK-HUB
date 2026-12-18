@@ -22,4 +22,23 @@ function UI.GetWindowSize(viewport)
     return UDim2.fromOffset(width, height)
 end
 
+function UI.GetMinimumSize(viewport)
+    local size = UI.GetWindowSize(viewport)
+
+    return Vector2.new(
+        math.min(320, size.X.Offset),
+        math.min(300, size.Y.Offset)
+    )
+end
+
+function UI.GetViewport()
+    local camera = workspace.CurrentCamera
+
+    if camera then
+        return camera.ViewportSize
+    end
+
+    return Vector2.new(1280, 720)
+end
+
 return UI
