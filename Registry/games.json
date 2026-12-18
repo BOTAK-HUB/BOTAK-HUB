@@ -1,4 +1,3 @@
-
 {
   "registry_version": "1.0.0",
   "games": [
@@ -6,14 +5,14 @@
       "name": "Universal Mode",
       "place_ids": [],
       "game_ids": [],
-      "module": null,
+      "module": "games/Universal.lua",
       "enabled": true
     },
     {
       "name": "Evolve A Pet",
       "place_ids": [87702110422798],
-      "game_ids": [],
-      "module": null,
+      "game_ids": [10772162465],
+      "module": "games/EvolveAPet.lua",
       "enabled": true
     }
   ]
